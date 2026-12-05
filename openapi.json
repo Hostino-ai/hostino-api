@@ -8553,6 +8553,115 @@
       }
     },
     "/v1/dns/zones/{domain}": {
+      "get": {
+        "tags": [
+          "DNS"
+        ],
+        "summary": "Zone details",
+        "operationId": "get_dns_zones_domain",
+        "security": [
+          {
+            "oauth2": [
+              "dns:read"
+            ]
+          },
+          {
+            "apiToken": []
+          }
+        ],
+        "x-required-scope": "dns:read",
+        "parameters": [
+          {
+            "name": "domain",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "description": "Machine-readable code"
+                    },
+                    "request_id": {
+                      "type": "string",
+                      "description": "Quote this when contacting support"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Token lacks the required scope (see x-required-scope)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "description": "Machine-readable code"
+                    },
+                    "request_id": {
+                      "type": "string",
+                      "description": "Quote this when contacting support"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited (120/min); see Retry-After",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "description": "Machine-readable code"
+                    },
+                    "request_id": {
+                      "type": "string",
+                      "description": "Quote this when contacting support"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
       "delete": {
         "tags": [
           "DNS"

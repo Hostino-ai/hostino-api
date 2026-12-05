@@ -2384,6 +2384,34 @@
           }
         },
         {
+          "name": "Zone details",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/dns/zones/:domain",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "dns",
+                "zones",
+                ":domain"
+              ],
+              "variable": [
+                {
+                  "key": "domain",
+                  "value": "",
+                  "description": ""
+                }
+              ],
+              "query": []
+            },
+            "description": ""
+          }
+        },
+        {
           "name": "Remove a zone from free DNS (snapshot kept)",
           "request": {
             "method": "DELETE",
